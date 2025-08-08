@@ -8,6 +8,8 @@ import lombok.Setter;
 @Setter
 public class LoginForm {
 	
+	 public interface ValidationActionInput {}
+	
 	@NotBlank(message = "Username is required!")
 	private String userName;
 	
