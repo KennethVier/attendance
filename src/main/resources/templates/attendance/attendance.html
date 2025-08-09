@@ -1,0 +1,57 @@
+<!-- clock.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{/common/default-layout}">
+<head>
+    <title layout:title="Attendance"></title>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+<th:block layout:fragment="content">
+    <div class="flex flex-col items-center justify-center min-h-[calc(100vh-110px)] bg-gray-900 text-white overflow-hidden">
+        
+       <!-- Clock -->
+        <div 
+            id="digital-clock" 
+            class="text-7xl md:text-8xl font-mono mb-6 bg-black text-red-400 px-8 py-4 rounded-lg shadow-lg tracking-widest border-4 border-red-500"
+            style="font-family: 'Courier New', monospace; text-shadow: 0 0 8px rgb(255, 0, 0);">
+        </div>
+        
+        <!-- Buttons -->
+        <div class="grid grid-cols-3 gap-4">
+            <button id="check-in" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg">Check In</button>
+            <button id="break-in" class="bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-lg">Break In</button>
+            <button class="bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg">Overtime In</button>
+            <button id="check-out" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg">Check Out</button>
+            <button id="break-out" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg">Break Out</button>
+            <button class="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg">Overtime Out</button>
+        </div>
+
+        <!-- Late Warning Modal -->
+        <div class="modal fade" id="lateModal" tabindex="-1" aria-labelledby="lateModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h5 class="modal-title" id="lateModalLabel">Late Warning</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="lateMessage">
+                    You are late for this action.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="confirmLate">Proceed Anyway</button>
+                </div>
+                </div>
+        </div>
+        </div>
+
+
+    </div>
+
+    <script th:src="@{/javascript/attendance.js}"></script>
+</th:block>
+
+</body>
+</html>

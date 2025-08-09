@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="appHeader(employeeCode, employeeName)">
+    <header class="bg-white shadow-md p-1 mb-3">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Left: Logo -->
+            <div class="flex items-center">
+                <img src="https://beunique.com.ph/wp/wp-content/uploads/logo.svg"
+                     alt="Company Logo"
+                     class="h-10 w-auto">
+            </div>
+
+            <!-- Right: Employee Info & Logout -->
+            <div class="flex items-center space-x-4">
+                <span th:text="${employeeCode}">EmployeeCode</span>
+                <span th:text="${employeeName}">EmployeeName</span>
+                <a href="/logout"
+                   class="text-red-500 hover:text-red-700 font-medium">
+                    Logout
+                </a>
+            </div>
+        </div>
+    </header>
+</th:block>
+</body>
+</html>
